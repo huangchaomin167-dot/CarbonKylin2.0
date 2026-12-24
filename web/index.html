@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>CarbonKylin2.0 · 单体研发工作台</title>
+  <link rel="stylesheet" href="workbench.css">
+  <script defer src="snapshot.js"></script>
+  <script defer src="charts.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="jump" href="#content">跳至内容</a>
+  <aside class="rail">
+    <div class="logo">
+      <svg viewBox="0 0 40 44" width="36" height="40" aria-hidden="true">
+        <path d="M20 3 37 12.5V31L20 41 3 31V12.5ZM3 12.5 20 22 37 12.5M20 22V41" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="20" cy="22" r="5" fill="currentColor"/>
+        <circle cx="20" cy="3" r="3" fill="currentColor"/>
+      </svg>
+      <div>CarbonKylin<span>2.0</span><small>智能材料研发平台</small></div>
+    </div>
+    <nav aria-label="工作台导航" id="navigation"></nav>
+    <section class="rail-foot">
+      <strong><i class="dot"></i> 本地模拟环境</strong>
+      <p>所有数据仅供演示。未连接超算、真实实验设备或在线模型。</p>
+    </section>
+  </aside>
+  <div class="shell">
+    <header class="bar">
+      <div class="crumb"><span>研发工作台</span><b>/</b><strong id="view-title">研究总览</strong></div>
+      <div class="actions">
+        <span class="sim">模拟数据</span>
+        <button id="save" class="button secondary" hidden>导出快照</button>
+        <button id="create" class="button primary" hidden>＋ 新建模拟</button>
+      </div>
+    </header>
+    <main id="content" tabindex="-1" aria-label="模拟任务详情">
+      <noscript>请启用 JavaScript 浏览演示快照。</noscript>
+    </main>
+    <footer>CarbonKylin2.0　/　演示数据不可用作材料性能证据</footer>
+  </div>
+  <dialog id="new-run" aria-labelledby="dialog-heading">
+    <form id="config">
+      <div class="heading">
+        <h2 id="dialog-heading">新建本地模拟</h2>
+        <button class="icon-button" type="button" id="dismiss" aria-label="关闭">×</button>
+      </div>
+      <p class="muted">使用合成数据演示筛选与验收。仅在本地生成记录，不会向超算提交作业。</p>
+      <label>优化目标<textarea name="goal" required maxlength="180" rows="3"></textarea></label>
+      <div class="pair">
+        <label>最大轮数<input name="rounds" type="number" min="1" max="5" value="3" required></label>
+        <label>每轮候选数<input name="batch_size" type="number" min="1" max="4" value="2" required></label>
+      </div>
+      <label>故障注入
+        <select name="fault">
+          <option value="none">正常计算</option>
+          <option value="missing_step">拉伸曲线缺步</option>
+          <option value="unconverged">未达到收敛条件</option>
+          <option value="failed">作业失败</option>
+        </select>
+      </label>
+      <p role="alert" id="error"></p>
+      <button class="button primary" type="submit">生成模拟记录</button>
+    </form>
+  </dialog>
+</body>
+</html>

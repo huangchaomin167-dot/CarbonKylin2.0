@@ -1,0 +1,79 @@
+/* Limit all workbench rules to the conversation control and its native dialog. */
+.ck2-trigger {
+  color: #125e4c;
+  border: 1px solid #b5d6c8;
+  background: #f0f8f4;
+  padding: 7px 13px;
+  border-radius: 9px;
+  white-space: nowrap;
+  cursor: pointer;
+  font: 600 13px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+}
+.ck2-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: min(500px, 100vw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 24px;
+  border: 0;
+  background: white;
+  color: #183c32;
+  box-shadow: -8px 0 42px #0c35251c;
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.ck2-panel::backdrop { background: #0927205c; }
+.ck2-panel *, .ck2-panel *::before, .ck2-panel *::after { box-sizing: border-box; }
+.ck2-panel :is(h2, h3, p, figure) { margin: 0; }
+.ck2-panel h2 { font-size: 19px; font-weight: 650; }
+.ck2-panel h3 { font-size: 16px; font-weight: 650; }
+.ck2-panel p { margin: 10px 0; color: #465e56; }
+.ck2-panel small { display: block; color: #5e746c; font-size: 12px; margin: 3px 0; }
+.ck2-panel :is(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #cfded7;
+  background: #fff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-width: 0;
+}
+.ck2-panel :is(button, summary) { cursor: pointer; }
+.ck2-panel button { font-size: 13px; padding: 6px 12px; }
+.ck2-panel button:disabled { cursor: wait; opacity: .6; }
+.ck2-panel :is(button, input, select, textarea):focus-visible, .ck2-trigger:focus-visible {
+  outline: 2px solid #0f865c;
+  outline-offset: 2px;
+}
+.ck2-panel :is(button:hover, button[aria-pressed="true"]), .ck2-trigger:hover {
+  background: #edf7f2;
+  border-color: #639d88;
+}
+.ck2-panel .ck2-primary { margin-top: 16px; width: 100%; padding: 9px; color: white; background: #087657; border-color: #087657; font-weight: 550; }
+.ck2-panel .ck2-primary:hover { background: #09583f; }
+.ck2-panel label { display: grid; gap: 5px; margin-top: 12px; font-weight: 550; font-size: 13px; }
+.ck2-panel label :is(input, select, textarea) { width: 100%; font-weight: 400; }
+.ck2-panel textarea { min-height: 68px; resize: vertical; }
+.ck2-panel .ck2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ck2-panel .ck2-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ck2-panel .ck2-notice, .ck2-panel .ck2-error { border-radius: 8px; padding: 10px 12px; background: #fff5dd; color: #7b540e; font-size: 13px; }
+.ck2-panel .ck2-error { background: #fff0ed; color: #9d3518; }
+.ck2-panel .ck2-hint, .ck2-panel [role="status"] { font-size: 13px; color: #60756d; margin-top: 10px; }
+.ck2-panel section { border-top: 1px solid #dce8e1; margin-top: 20px; padding-top: 18px; }
+.ck2-panel .ck2-list { display: grid; gap: 8px; margin-top: 10px; max-height: 226px; overflow: auto; }
+.ck2-panel .ck2-list button { text-align: left; padding: 11px; }
+.ck2-panel .ck2-figure { margin: 15px 0; padding: 12px; background: #f5f9f7; border-radius: 10px; }
+.ck2-panel .ck2-figure svg { width: 100%; height: auto; }
+.ck2-panel .ck2-figure figcaption { font-size: 13px; }
+.ck2-panel details { padding: 9px 0; border-top: 1px solid #ecf2ef; font-size: 13px; }
+.ck2-panel summary { color: #096647; font-weight: 550; }
+@media (max-width: 480px) {
+  .ck2-panel { padding: 16px; }
+  .ck2-panel h2 { font-size: 16px; }
+}
