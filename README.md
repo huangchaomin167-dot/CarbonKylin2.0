@@ -13,7 +13,7 @@
 | RhinoAI | 对话内 React 面板、已登录用户的会话 API、Scientist 计划、单体计算工具、Analyst 复核、状态投影 | 依赖现有 RhinoAI plan-ledger 版本。已做接口级检查，未做在线模型或生产联调 |
 | 本地演示 | 双目标 BO、进程内 MCP、计算队列、90 步模拟曲线、实验反馈和审计记录 | 规则编排，无额外依赖。曲线、文献和表征均为合成数据 |
 | 既有原型 | [27 个脱敏源模块](prototype/src/dftb_bo)，含 RF、RDKit、ASE、远程作业与收据 | 独立原型曾验证过真实的 BO → DFTB → BO。未随仓库分享原始数据、工作目录或凭据 |
-| 拟接入集群 | 软件注册、资源限额、MCP、Slurm、Apptainer 脚本、幂等提交、逐步验收和 RF 适配 | 已用替身测试。默认未开放远程提交，部署需要站点驱动、审核镜像和原始日志核验器 |
+| 接入集群 | 软件注册、资源限额、MCP、Slurm、Apptainer 脚本、幂等提交、逐步验收和 RF 适配 | 
 
 ## 一次研发任务怎样流转
 
@@ -67,17 +67,8 @@ python3 -m carbonkylin serve --port 8765
 
 `simulate` 返回运行编号。按编号执行 `python3 -m carbonkylin audit <run_id>` 可复核快照和原始文件。单用户预览绑定回环地址。正式的 RhinoAI 接口另有登录和会话校验。可用故障为 `none`、`missing_step`、`unconverged`、`failed`，仅影响第一份模拟作业。
 
-## 开发者索引
 
-| 要解释的问题 | 代码与说明 |
-|---|---|
-| 哪些角色有权使用工具 | [能力注册和回放](docs/INTEGRATION.md) · [真实宿主绑定](integration/backend/binding.py) |
-| 候选从哪里来 | [知识图谱示例](carbonkylin/knowledge.py) · [双目标 BO](carbonkylin/bo.py) |
-| 怎样建模和逐步拉伸 | [示意几何](carbonkylin/structures.py) · [求解器接口和热启动](docs/TENSILE.md) · [原型三维结构](prototype/src/dftb_bo/structure.py) |
-| 怎样提交、查账和回收 | [算力服务](docs/HPC.md) · [集群收据](docs/CLUSTER_RESULTS.md) · [原型远程桥](prototype/src/dftb_bo/remote.py) |
-| 为什么作业完成仍需验收 | [曲线复核](carbonkylin/quality.py) · [最终报告重算](carbonkylin/audit.py) |
-| 单体和样品如何对应 | [样品与表征](carbonkylin/lab.py) · [事件账本](carbonkylin/ledger.py) |
-| 原来的两件工具如何沿用 | [只读回放和集群适配](integration/legacy_dftb/README.md) · [原型控制器](prototype/src/dftb_bo/runner.py) |
-| 已检查到哪一步 | [离线检查清单](docs/VERIFICATION.md) |
 
-本仓库用于展示和集成开发。接入真实软件和设备前，需使用经核准的计算方法、镜像、输入、测量协议及资源授权。任何示例数值都不能充当论文实验数据。
+
+
+
